@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moving Text — I love you 😘</title>
+  <style>
+    html,body{height:100%;margin:0}
+    .stage{
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4 50%, #fbc2eb);
+      background-size: 400% 400%;
+      animation: bg-move 15s ease infinite;
+      overflow:hidden;
+    }
+    @keyframes bg-move {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    .ticker{
+      display:inline-block;
+      white-space:nowrap;
+      font-weight:700;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #fff;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+      font-size: clamp(48px, 12vw, 120px);
+      transform: translateX(100%);
+      animation: slide-left 8s linear infinite;
+    }
+    @keyframes slide-left{
+      0%   { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .ticker:hover{ animation-play-state:paused }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="ticker">i love you 😘</div>
+  </div>
+</body>
+</html>
